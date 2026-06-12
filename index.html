@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>IOM Access Control & Visitor Management System</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- LOGIN PAGE -->
+    <div id="login-page" class="page-container active">
+        <div class="watermark-bg">IOM</div>
+        <div class="login-card">
+            <div class="login-header">
+                <i class="fa-solid fa-shield-halved security-logo"></i>
+                <h2>ACCESS CONTROL SYSTEM</h2>
+                <p>International Organization for Migration</p>
+            </div>
+            <form id="login-form">
+                <div class="input-group">
+                    <label for="username"><i class="fa-solid fa-user"></i> Username</label>
+                    <input type="text" id="username" autocomplete="off" placeholder="Enter username" required>
+                </div>
+                <div class="input-group">
+                    <label for="password"><i class="fa-solid fa-lock"></i> Password</label>
+                    <input type="password" id="password" placeholder="Enter password" required>
+                </div>
+                <div id="login-error" class="error-msg visual-hidden">Invalid Username or Password</div>
+                <button type="submit" class="btn btn-primary btn-block">Login</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MAIN APPLICATION LAYOUT -->
+    <div id="app-page" class="page-container visual-hidden">
+        
+        <header class="app-header">
+            <div class="header-brand">
+                <i class="fa-solid fa-shield-halved"></i>
+                <span>IOM ACCESS CONTROL</span>
+            </div>
+            <div class="header-meta">
+                <div id="live-clock" class="live-clock"><i class="fa-regular fa-clock"></i> --/--/---- --:--:--</div>
+                <div class="user-profile">
+                    <span class="user-badge"><i class="fa-solid fa-circle-user"></i> Admin</span>
+                    <button id="btn-logout" class="btn btn-icon-text btn-danger-outline"><i class="fa-solid fa-right-from-bracket"></i> Logout</button>
+                </div>
+            </div>
+        </header>
+
+        <div class="app-body">
+            <!-- SIDEBAR MENU -->
+            <nav class="app-sidebar">
+                <ul class="sidebar-menu">
+                    <li class="menu-item active" data-target="sec-registration">
+                        <i class="fa-solid fa-id-card-clip"></i>
+                        <span>Registration</span>
+                    </li>
+                    <li class="menu-item" data-target="sec-dashboard">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>Tableau de Bord</span>
+                    </li>
+                    <li class="menu-item" data-target="sec-logs">
+                        <i class="fa-solid fa-list-check"></i>
+                        <span>Registre des Logs</span>
+                    </li>
+                </ul>
+                <div class="sidebar-footer">
+                    <button id="btn-global-exit" class="btn btn-danger btn-block btn-icon-text">
+                        <i class="fa-solid fa-door-open"></i> Global Exit
+                    </button>
+                </div>
+            </nav>
+
+            <!-- MAIN CONTENT DISPLAY PANELS -->
+            <main class="app-content">
+                
+                <section id="sec-registration" class="content-section active">
+                    <div class="section-nav-tabs">
+                        <button class="tab-btn active" data-tab="tab-car-register">Car Register</button>
+                        <button class="tab-btn" data-tab="tab-register-all">Register All</button>
+                    </div>
+
+                    <div class="tab-content-container">
+                        <!-- CAR REGISTER MODULE -->
+                        <div id="tab-car-register" class="tab-panel active">
+                            <div class="card">
+                                <div class="card-header">
+                                    <h3><i class="fa-solid fa-car-on"></i> Security Agent #1 - Vehicle Registration</h3>
+                                </div>
+                                <div class="card-body">
+                                    <div class="row-form">
+                                        <div class="input-group">
+                                            <label for="car-reg-type">Vehicle Type</label>
+                                            <select id="car-reg-type">
+                                                <option value="Car">Car</option>
+                                                <option value="Motorcycle">Motorcycle</option>
+                                            </select>
+                                        </div>
+                                        <div class="input-group">
+                                            <label for="car-reg-plate">Plate Number</label>
+                                            <div class="input-action-wrapper">
+                                                <input type="text" id="car-reg-plate" placeholder="e.g., BB-9542" autocomplete="off" style="text-transform: uppercase;">
+                                                <button type="button" id="btn-simulate-scan" class="btn btn-secondary"><i class="fa-solid fa-camera"></i> Scan</button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                    <div class="text-center" style="margin-top: 25px;">
+                                        <button type="button" id="btn-submit-just-vehicle" class="btn btn-primary"><i class="fa-solid fa-circle-check"></i> Save Vehicle Entry</button>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- REGISTER ALL MODULE -->
+                        <div id="tab-register-all" class="tab-panel">
+                            <div id="register-all-hub" class="grid-cards-selection">
+                                <div class="selection-card" data-mode="Car">
+                                    <i class="fa-solid fa-car icon-mode"></i>
+                                    <h4>Car Occupants</h4>
+                                    <p>Register chauffeur & passengers</p>
+                                </div>
+                                <div class="selection-card" data-mode="Motorcycle">
+                                    <i class="fa-solid fa-motorcycle icon-mode"></i>
+                                    <h4>Motorcycle Occupants</h4>
+                                    <p>Register rider & passengers</p>
+                                </div>
+                                <div class="selection-card" data-mode="Pedestrian">
+                                    <i class="fa-solid fa-person-walking icon-mode"></i>
+                                    <h4>Pedestrian</h4>
+                                    <p>Individual pedestrian entry</p>
+                                </div>
+                            </div>
+
+                            <!-- Dynamic Workspace Window -->
+                            <div id="register-all-dynamic-zone" class="card visual-hidden">
+                                <div class="card-header">
+                                    <button id="btn-back-to-hub" class="btn btn-icon-text btn-secondary"><i class="fa-solid fa-arrow-left"></i> Back</button>
+                                    <h3 id="dynamic-zone-title">Registration Workspace</h3>
+                                </div>
+                                <div class="card-body" id="dynamic-zone-form-root">
+                                    <!-- Injected via app.js -->
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- TABLEAU DE BORD -->
+                <section id="sec-dashboard" class="content-section">
+                    <div class="dashboard-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon car-color"><i class="fa-solid fa-car"></i></div>
+                            <div class="stat-info">
+                                <h3 id="stat-cars">0</h3>
+                                <p>Total Cars Entered</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon moto-color"><i class="fa-solid fa-motorcycle"></i></div>
+                            <div class="stat-info">
+                                <h3 id="stat-motos">0</h3>
+                                <p>Total Motorcycles Entered</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon pedestrian-color"><i class="fa-solid fa-person-walking"></i></div>
+                            <div class="stat-info">
+                                <h3 id="stat-pedestrians">0</h3>
+                                <p>Total Pedestrians Entered</p>
+                            </div>
+                        </div>
+                        <div class="stat-card total-card">
+                            <div class="stat-icon total-color"><i class="fa-solid fa-users"></i></div>
+                            <div class="stat-info">
+                                <h3 id="stat-total">0</h3>
+                                <p>Persons Inside Compound</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- REGISTRE DES LOGS -->
+                <section id="sec-logs" class="content-section">
+                    <div class="card content-table-card">
+                        
+                        <div class="quick-filters-bar">
+                            <button id="btn-filter-inside-people" class="btn btn-secondary btn-filter-toggle"><i class="fa-solid fa-users"></i> Personnes à l'intérieur</button>
+                            <button id="btn-filter-inside-vehicles" class="btn btn-secondary btn-filter-toggle"><i class="fa-solid fa-car-side"></i> Véhicules à l'intérieur</button>
+                            <button id="btn-clear-quick-filters" class="btn btn-danger-outline visual-hidden"><i class="fa-solid fa-filter-circle-xmark"></i> Effacer Filtres</button>
+                        </div>
+
+                        <div class="table-controls">
+                            <div class="control-inputs-row">
+                                <div class="search-input-wrapper">
+                                    <i class="fa-solid fa-magnifying-glass search-icon"></i>
+                                    <input type="text" id="log-search" placeholder="Search by name, ID, or plate...">
+                                </div>
+                                <select id="filter-unit">
+                                    <option value="">All Units / Types</option>
+                                    <option value="CCCM">CCCM</option>
+                                    <option value="DRU">DRU</option>
+                                    <option value="Protection">Protection</option>
+                                    <option value="WASH">WASH</option>
+                                    <option value="Shelter">Shelter</option>
+                                    <option value="Visitor">Visitors</option>
+                                    <option value="VEHICLE_ONLY">Vehicles Only</option>
+                                </select>
+                                <select id="filter-access">
+                                    <option value="">All Access Types</option>
+                                    <option value="Car">Car</option>
+                                    <option value="Motorcycle">Motorcycle</option>
+                                    <option value="Pedestrian">Pedestrian</option>
+                                </select>
+                                <select id="filter-status">
+                                    <option value="">All Statuses</option>
+                                    <option value="INSIDE">INSIDE</option>
+                                    <option value="EXITED">EXITED</option>
+                                </select>
+                            </div>
+                            <div class="export-actions-row">
+                                <button id="export-excel" class="btn btn-success btn-icon-text"><i class="fa-regular fa-file-excel"></i> Excel</button>
+                                <button id="export-csv" class="btn btn-info btn-icon-text"><i class="fa-solid fa-file-csv"></i> CSV</button>
+                                <button id="export-pdf" class="btn btn-danger btn-icon-text"><i class="fa-regular fa-file-pdf"></i> PDF</button>
+                            </div>
+                        </div>
+
+                        <div class="table-responsive">
+                            <table id="logs-table">
+                                <thead id="logs-thead">
+                                    <!-- Dynamic headers generated via JavaScript mapping -->
+                                </thead>
+                                <tbody id="logs-tbody"></tbody>
+                            </table>
+                            <div id="table-empty-state" class="empty-state visual-hidden">
+                                <i class="fa-solid fa-folder-open"></i>
+                                <p>No access log records match your criteria.</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Visitor Registration Modal -->
+    <div id="visitor-modal" class="modal-overlay visual-hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-user-plus"></i> Nouveau Enregistrement (Visiteur)</h3>
+                <button type="button" class="close-modal-btn" id="btn-close-visitor-modal">&times;</button>
+            </div>
+            <form id="visitor-form">
+                <div class="modal-body">
+                    <div class="input-group">
+                        <label for="visitor-name">Full Name</label>
+                        <input type="text" id="visitor-name" required placeholder="e.g., Jean Dupont">
+                    </div>
+                    <div class="input-group">
+                        <label for="visitor-sex">Sex</label>
+                        <select id="visitor-sex" required>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                        </select>
+                    </div>
+                    <!-- NEW VISITOR ID FIELD -->
+                    <div class="input-group">
+                        <label for="visitor-custom-id">Visitor ID / Card Number</label>
+                        <input type="text" id="visitor-custom-id" required placeholder="e.g., V-5542" style="text-transform: uppercase;">
+                    </div>
+                    <div class="input-group">
+                        <label for="visitor-unit">Unit To Visit</label>
+                        <select id="visitor-unit" required>
+                            <option value="CCCM">CCCM</option>
+                            <option value="DRU">DRU</option>
+                            <option value="Protection">Protection</option>
+                            <option value="WASH">WASH</option>
+                            <option value="Shelter">Shelter</option>
+                            <option value="Other">Other</option>
+                        </select>
+                    </div>
+                    <!-- DYNAMIC FIELD FOR OTHER UNIT -->
+                    <div class="input-group visual-hidden" id="visitor-other-unit-wrapper">
+                        <label for="visitor-unit-other-text">Specify Custom Unit / Destination</label>
+                        <input type="text" id="visitor-unit-other-text" placeholder="e.g., Finance, Human Resources">
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" id="btn-cancel-visitor" class="btn btn-secondary">Cancel</button>
+                    <button type="submit" class="btn btn-primary">Save Profile</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Alert Dialog Modal -->
+    <div id="dialog-modal" class="modal-overlay visual-hidden">
+        <div class="modal-card dialog-card">
+            <div class="modal-body text-center" id="dialog-message-zone"></div>
+            <div class="modal-footer justify-center" id="dialog-actions-zone"></div>
+        </div>
+    </div>
+
+    <div id="toast-container" class="toast-container"></div>
+
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>
